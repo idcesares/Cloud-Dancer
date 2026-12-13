@@ -5,7 +5,14 @@ import Link from "next/link";
 import { SocialLinks } from "@/components/common/social-links";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { siteConfig } from "@/content/site";
 
 export function SiteHeader() {
@@ -34,15 +41,17 @@ export function SiteHeader() {
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent>
+            <SheetContent aria-describedby={undefined}>
               <SheetHeader>
                 <SheetTitle>{siteConfig.name}</SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-4 text-sm">
                 {siteConfig.nav.map((item) => (
-                  <Link key={item.href} href={item.href} className="text-muted-foreground">
-                    {item.label}
-                  </Link>
+                  <SheetClose key={item.href} asChild>
+                    <Link href={item.href} className="text-muted-foreground">
+                      {item.label}
+                    </Link>
+                  </SheetClose>
                 ))}
               </div>
             </SheetContent>

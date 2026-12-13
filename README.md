@@ -20,8 +20,8 @@ A calm, high-performance developer portfolio landing page inspired by Pantone 11
 - Framer Motion for ambient drift
 
 ## System Requirements
-- Node.js 20.11+ (see `.nvmrc`)
-- pnpm 10.20+
+- Node.js 24+ (see `.nvmrc`)
+- pnpm 11.25+
 
 ## Getting Started
 ```bash

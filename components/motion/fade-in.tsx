@@ -14,11 +14,14 @@ export function FadeIn({ className, delay = 0, ...props }: FadeInProps) {
   return (
     <motion.div
       {...props}
-      className={cn(className)}
+      className={cn(
+        "motion-reduce:opacity-100! motion-reduce:transform-none! motion-reduce:filter-none!",
+        className,
+      )}
       initial={reduced ? false : { opacity: 0, y: 16, filter: "blur(6px)" }}
       whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, ease: "easeOut", delay }}
+      transition={reduced ? { duration: 0 } : { duration: 0.8, ease: "easeOut", delay }}
     />
   );
 }
