@@ -6,7 +6,7 @@ export const faqSection = {
   subtitle: "Short, direct guidance for how I typically engage and ship.",
 } satisfies SectionCopy;
 
-export const faqs = [
+export const faqs: FaqItem[] = [
   {
     question: "What projects are the best fit?",
     answer:
@@ -27,4 +27,4 @@ export const faqs = [
     answer:
       "Yes. The current CTA section is link-based by default, but it can be wired to a server action or form provider without changing the layout system.",
   },
-] satisfies FaqItem[];
+];

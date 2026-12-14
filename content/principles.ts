@@ -6,7 +6,7 @@ export const principlesSection = {
   subtitle: "Habits that keep delivery clean, clear, and consistently high quality.",
 } satisfies SectionCopy;
 
-export const principles = [
+export const principles: Principle[] = [
   {
     title: "Clarity over complexity",
     description: "Structure the experience so the path feels obvious and calm.",
@@ -27,4 +27,4 @@ export const principles = [
     description: "Work closely with design and product to keep quality high.",
     icon: "Users",
   },
-] satisfies Principle[];
+];

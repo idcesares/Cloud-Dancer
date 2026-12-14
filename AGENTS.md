@@ -21,7 +21,7 @@
 - Indentation: 2 spaces, CRLF line endings (Biome enforces).
 - Components: PascalCase (`SectionHeading`), hooks `useX`, section files kebab-case in `components/sections` (e.g., `social-proof.tsx`).
 - Keep user-editable content in `content/` and keep motion-only logic in `components/motion/`.
-- Template metadata lives in `content/template.ts`; LLM assets live in `public/llms.txt` and `public/index.md`.
+- Template metadata lives in `content/template.ts`; static text routes live in `app/llms.txt/route.ts` and `app/index.md/route.ts`.
 
 ## Spacing & Layout Standards
 - Use section utilities: `.section` for default vertical rhythm and `.section-tight` for narrow bands (see `app/globals.css`).

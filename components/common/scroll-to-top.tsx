@@ -3,7 +3,6 @@
 import { ArrowUp } from "lucide-react";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export function ScrollToTop() {
   const [visible, setVisible] = React.useState(false);
@@ -18,22 +17,12 @@ export function ScrollToTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if (!visible) return null;
   return (
-    <div
-      className={cn(
-        "fixed bottom-6 right-6 z-40 transition-all",
-        visible ? "opacity-100" : "pointer-events-none opacity-0",
-      )}
-    >
-      <Button
-        type="button"
-        size="sm"
-        variant="secondary"
-        aria-label="Scroll to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      >
+    <Button asChild size="sm" variant="secondary" className="fixed bottom-6 right-6 z-40">
+      <a href="#hero" aria-label="Scroll to top">
         <ArrowUp className="h-4 w-4" />
-      </Button>
-    </div>
+      </a>
+    </Button>
   );
 }

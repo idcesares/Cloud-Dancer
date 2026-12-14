@@ -1,3 +1,4 @@
+import { templateConfig } from "@/content/template";
 import type { SiteConfig } from "@/content/types";
 
 const links = {
@@ -5,10 +6,10 @@ const links = {
   linkedin: "https://www.linkedin.com",
   x: "https://x.com",
   email: "hello@example.com",
-  website: "https://example.com",
+  website: new URL(process.env.NEXT_PUBLIC_SITE_URL || templateConfig.url).origin,
 };
 
-export const siteConfig = {
+export const siteConfig: SiteConfig = {
   name: "Avery Lin",
   headline: "Design-minded full-stack developer",
   shortBio:
@@ -18,7 +19,7 @@ export const siteConfig = {
   links,
   ctas: {
     primary: { label: "Explore Projects", href: "#projects" },
-    secondary: { label: "Book an Intro Call", href: "#contact" },
+    secondary: { label: "Get in touch", href: "#contact" },
   },
   seo: {
     title: "Cloud Dancer - Developer Portfolio",
@@ -64,7 +65,7 @@ export const siteConfig = {
   hero: {
     statusChips: ["Open to selective collaborations", "Design-forward product systems"],
     nowBlurb: "Designing cloud-soft experiences for teams that want clarity, speed, and trust.",
-    availability: "Q2 2026",
+    availability: "By request",
     focus: "Product surfaces + interaction systems",
     signals: [
       { label: "Projects shipped", value: "32+" },
@@ -93,9 +94,8 @@ export const siteConfig = {
     actions: [
       { label: "Email me", href: `mailto:${links.email}`, variant: "default" },
       { label: "LinkedIn", href: links.linkedin, variant: "secondary" },
-      { label: "Schedule a call", href: links.website, variant: "ghost" },
     ],
     helperText:
-      "Need a form instead of direct links? Connect this section to your preferred form provider or a server action.",
+      "Include a short brief and your preferred timeline. I usually reply within two business days.",
   },
-} satisfies SiteConfig;
+};

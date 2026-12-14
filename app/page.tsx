@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from "react";
 import { ScrollToTop } from "@/components/common/scroll-to-top";
 import { SiteFooter } from "@/components/common/site-footer";
 import { SiteHeader } from "@/components/common/site-header";
@@ -11,6 +12,7 @@ import { Skills } from "@/components/sections/skills";
 import { SocialProof } from "@/components/sections/social-proof";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Timeline } from "@/components/sections/timeline";
+import { navigation, type SectionId, sections } from "@/content/sections";
 import { siteConfig } from "@/content/site";
 
 function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -20,10 +22,27 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
       suppressHydrationWarning
       // JSON-LD must be raw JSON text to avoid SSR/client escaping mismatches.
       // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD requires raw JSON text.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }
+
+const blocks: Record<SectionId, ReactNode> = {
+  hero: (
+    <>
+      <Hero />
+      {siteConfig.socialProof.length > 0 && <SocialProof />}
+    </>
+  ),
+  about: <About />,
+  projects: <Projects />,
+  skills: <Skills />,
+  experience: <Timeline />,
+  testimonials: <Testimonials />,
+  principles: <Principles />,
+  faq: <Faq />,
+  contact: <Contact />,
+};
 
 export default function HomePage() {
   const locale = siteConfig.seo.locale?.replace("_", "-");
@@ -74,19 +93,12 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
+      <SiteHeader navigation={navigation} />
       <main id="main-content">
         <JsonLd data={jsonLd} />
-        <Hero />
-        <SocialProof />
-        <About />
-        <Projects />
-        <Skills />
-        <Timeline />
-        <Testimonials />
-        <Principles />
-        <Faq />
-        <Contact />
+        {sections.map(({ id }) => (
+          <Fragment key={id}>{blocks[id]}</Fragment>
+        ))}
       </main>
       <SiteFooter />
       <ScrollToTop />

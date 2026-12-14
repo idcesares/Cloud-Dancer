@@ -1,0 +1,7 @@
+*.ts text eol=crlf
+*.tsx text eol=crlf
+*.json text eol=crlf
+*.css text eol=crlf
+*.mjs text eol=crlf
+*.cjs text eol=crlf
+*.svg text eol=crlf

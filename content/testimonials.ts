@@ -6,7 +6,7 @@ export const testimonialsSection = {
   subtitle: "Short notes from collaborators and clients.",
 } satisfies SectionCopy;
 
-export const testimonials = [
+export const testimonials: Testimonial[] = [
   {
     name: "Rhea Patel",
     role: "Design Director, Arcadia Labs",
@@ -21,4 +21,4 @@ export const testimonials = [
       "The site shipped fast, but the craftsmanship is lasting. It still feels ahead of its time.",
     avatar: "/avatars/placeholder.png",
   },
-] satisfies Testimonial[];
+];
