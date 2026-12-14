@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none">
+  <title>Aurora network monitoring dashboard</title>
+  <defs>
+    <linearGradient id="air" x2="1" y2="1"><stop stop-color="#758da5"/><stop offset="1" stop-color="#c6dadd"/></linearGradient>
+    <linearGradient id="wave" x2="0" y2="1"><stop stop-color="#5ae7db" stop-opacity=".55"/><stop offset="1" stop-color="#4cb5bb" stop-opacity="0"/></linearGradient>
+    <path id="plot" d="M140 263Q166 234 185 242T232 222T270 218T300 204T340 221T391 181T430 199T490 174T550 169T602 156T661 129"/>
+  </defs>
+  <path fill="url(#air)" d="M0 0H800V360H0z"/>
+  <g transform="rotate(-4 400 180)">
+    <rect x="96" y="51" width="608" height="310" rx="20" fill="#102131" opacity=".16"/>
+    <rect x="96" y="40" width="608" height="310" rx="20" fill="#132434" stroke="#ffffff" stroke-opacity=".5"/>
+    <g stroke="#304355"><path d="M140 157H661M140 201H661M140 245H661M140 289H661"/></g>
+    <path d="M140 263Q166 234 185 242T232 222T270 218T300 204T340 221T391 181T430 199T490 174T550 169T602 156T661 129V300H140Z" fill="url(#wave)"/>
+    <use href="#plot" stroke="#85f3e0" stroke-width="3"/>
+    <circle cx="661" cy="129" r="10" fill="#81ffe2" opacity=".25"/><circle cx="661" cy="129" r="4" fill="#81ffe2"/>
+    <g font-family="sans-serif" fill="#f2fafa">
+      <text x="140" y="85" font-size="13" letter-spacing="3">AURORA / NETWORK</text>
+      <text x="140" y="130" font-size="32">99.9%</text>
+      <text x="574" y="84" font-size="12" fill="#85f3e0" letter-spacing="2">● ONLINE</text>
+      <text x="140" y="316" font-size="12" fill="#adc3d3" word-spacing="94">00:00 06:00 12:00 18:00 24:00</text>
+    </g>
+  </g>
+</svg>

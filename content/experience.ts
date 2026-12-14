@@ -6,7 +6,7 @@ export const experienceSection = {
   subtitle: "A focused timeline of delivery, systems thinking, and team impact.",
 } satisfies SectionCopy;
 
-export const experience = [
+export const experience: ExperienceItem[] = [
   {
     role: "Senior Frontend Engineer",
     company: "Horizon Studio",
@@ -51,4 +51,4 @@ export const experience = [
     ],
     tech: ["JavaScript", "Sass", "Accessibility"],
   },
-] satisfies ExperienceItem[];
+];

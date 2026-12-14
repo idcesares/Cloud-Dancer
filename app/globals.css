@@ -47,10 +47,6 @@
     scroll-margin-top: var(--sticky-offset);
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     @apply bg-background text-foreground antialiased font-sans;
   }
@@ -106,5 +102,85 @@
     .card-padding {
       padding: 2rem;
     }
+  }
+}
+
+.sky {
+  --haze: 255 254 249;
+  background:
+    radial-gradient(ellipse at 15% 65%, #fffaf0 4%, transparent 65%),
+    linear-gradient(155deg, #eceae5 5%, #c0d6e7 55%, #f7ecda);
+}
+.dark .sky {
+  --haze: 111 151 190;
+  background:
+    radial-gradient(ellipse at 82% 35%, #334968 0%, transparent 53%),
+    linear-gradient(145deg, #101621, #182438 56%, #302d42);
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 68%, hsl(var(--background)));
+}
+.cloud-bank {
+  position: absolute;
+  inset: -8% -22%;
+  mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
+  background:
+    radial-gradient(ellipse 19% 18% at 66% 36%, rgb(var(--haze) / 0.85), transparent),
+    radial-gradient(ellipse 24% 19% at 82% 29%, rgb(var(--haze) / 0.9), transparent),
+    radial-gradient(ellipse 26% 10% at 54% 44%, rgb(var(--haze) / 0.73), transparent),
+    radial-gradient(ellipse 34% 19% at 97% 41%, rgb(var(--haze) / 0.95), transparent);
+  rotate: -8deg;
+}
+.cloud-near {
+  inset: 25% -10% -22% -45%;
+  scale: -1.25 1;
+  rotate: 8deg;
+}
+.dark .cloud-bank {
+  opacity: 0.23;
+}
+.section-link {
+  position: relative;
+  transition: color 0.25s;
+}
+.section-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.section-link[aria-current] {
+  color: hsl(var(--foreground));
+}
+.section-link[aria-current]::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .fade-in {
+    animation: arrive 0.65s ease-out backwards;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.75;
+      transform: translateY(10px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none;
+    animation: none;
+    translate: none;
   }
 }

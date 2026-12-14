@@ -4,3 +4,4 @@
 *.css text eol=crlf
 *.mjs text eol=crlf
 *.cjs text eol=crlf
+*.svg text eol=crlf

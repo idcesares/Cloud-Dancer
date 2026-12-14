@@ -25,6 +25,8 @@ export function Timeline() {
     id: items.map((entry) => `${entry.company}-${entry.role}`).join("|"),
     items,
   }));
+  const [enhanced, setEnhanced] = React.useState(false);
+  React.useEffect(() => setEnhanced(true), []);
   const [pageIndex, setPageIndex] = React.useState(0);
 
   React.useEffect(() => {
@@ -38,7 +40,7 @@ export function Timeline() {
   }
 
   const page = pages[pageIndex];
-  const items = page?.items ?? [];
+  const items = enhanced ? (page?.items ?? []) : experience;
 
   return (
     <section id="experience" className="section">
@@ -50,7 +52,7 @@ export function Timeline() {
             subtitle={experienceSection.subtitle}
           />
           <div className="space-y-6 section-gap">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={`page-${pageIndex}`}
                 initial={reduced ? false : { opacity: 0, y: 16 }}
@@ -58,9 +60,10 @@ export function Timeline() {
                 exit={reduced ? undefined : { opacity: 0, y: -16 }}
                 transition={{ duration: reduced ? 0 : 0.35, ease: "easeOut" }}
                 className="grid gap-6"
-                role="tabpanel"
+                role="group"
+                aria-live="polite"
                 id={`experience-panel-${pageIndex}`}
-                aria-labelledby={`experience-tab-${pageIndex}`}
+                aria-label={`Experience page ${pageIndex + 1}`}
                 tabIndex={0}
               >
                 {items.map((item) => (
@@ -95,27 +98,28 @@ export function Timeline() {
                 ))}
               </motion.div>
             </AnimatePresence>
-            <div className="flex items-center justify-center gap-2" role="tablist">
-              {pages.map((pageItem, index) => (
-                <button
-                  key={pageItem.id}
-                  type="button"
-                  role="tab"
-                  id={`experience-tab-${index}`}
-                  onClick={() => setPageIndex(index)}
-                  aria-label={`Show experience page ${index + 1}`}
-                  aria-selected={index === pageIndex}
-                  aria-controls={`experience-panel-${index}`}
-                  tabIndex={index === pageIndex ? 0 : -1}
-                  className={cn(
-                    "h-2.5 w-2.5 rounded-full border border-border transition",
-                    index === pageIndex
-                      ? "bg-foreground"
-                      : "bg-background hover:border-foreground/60",
-                  )}
-                />
-              ))}
-            </div>
+            {enhanced && pages.length > 1 && (
+              <div className="flex items-center justify-center gap-2">
+                {pages.map((pageItem, index) => (
+                  <button
+                    key={pageItem.id}
+                    type="button"
+                    id={`experience-tab-${index}`}
+                    onClick={() => setPageIndex(index)}
+                    aria-label={`Show experience page ${index + 1}`}
+                    aria-pressed={index === pageIndex}
+                    className={cn(
+                      "h-8 w-8 text-sm rounded-full border border-border transition",
+                      index === pageIndex
+                        ? "bg-foreground text-background"
+                        : "bg-background hover:border-foreground/60",
+                    )}
+                  >
+                    {index + 1}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </Container>

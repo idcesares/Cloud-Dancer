@@ -12,7 +12,7 @@
     "lineEnding": "crlf"
   },
   "files": {
-    "includes": ["**", "!**/*.md", "!**/*.yml", "!next-env.d.ts"],
+    "includes": ["**", "!*.md", "!content/*.md", "!**/*.yml", "!next-env.d.ts"],
     "ignoreUnknown": true
   },
   "linter": {

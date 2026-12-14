@@ -23,3 +23,15 @@ All user-editable copy and data live in `content/`. Update these files to person
 ## Tips
 - Keep text short; this layout favors compact, scannable copy.
 - Icons are mapped in `components/sections/skills.tsx` and `components/sections/principles.tsx`.
+
+## Optional sections
+
+Use an empty array to hide projects, skills, experience, testimonials, principles, FAQ or the social proof strip. Leave the exported array and its type in place. The section list in `sections.ts` filters navigation and hero links to missing sections. The same list controls the generated Markdown and crawler index.
+
+## Project previews
+
+Set `featured` to emphasize a project. To add an image, place it in `public/projects/` and set `preview` to a path such as `/projects/console.webp`. The frame crops to 20:9. Keep essential details in the project description since the preview is decorative. Set `hrefLive` and `hrefRepo` independently or omit both.
+
+## Deployment
+
+Set `NEXT_PUBLIC_SITE_URL` to your production origin before building. Verify the domain in `/robots.txt`, `/sitemap.xml` and `/llms.txt`. Check `/index.md` after updating your content.

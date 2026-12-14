@@ -10,9 +10,9 @@ A calm, high-performance developer portfolio landing page inspired by Pantone 11
 ## Highlights
 - Single-page layout with bento-style sections and ambient motion
 - Content-driven architecture (`content/*` is the single source of truth)
-- Light + dark themes with CSS variables
-- Playwright smoke tests + Biome formatting
-- LLM/GEO-ready assets (`public/llms.txt`, `public/index.md`)
+- Daylight and twilight themes with layered clouds and reduced-motion support
+- Playwright coverage for navigation, accessibility, metadata and browsing without JavaScript
+- Static Markdown and crawler index generated from the same content as the page
 
 ## Tech Stack
 - Next.js App Router + React + TypeScript
@@ -38,27 +38,31 @@ pnpm dev
 
 See `content/README.md` for a quick reference.
 
-## LLM + GEO Readiness
-This template ships with:
-- `public/llms.txt` for AI crawlers and retrieval tools.
-- `public/index.md` as a Markdown mirror of the homepage content.
-- JSON-LD in `app/page.tsx` (Person, WebSite, ProfilePage) derived from `content/site.ts`.
+## Publishing your own portfolio
 
-Keep these files in sync with your content updates, and set `siteConfig.links.website`
-to your real domain before deploying.
+Set `NEXT_PUBLIC_SITE_URL` in your deployment environment before building. Use the full origin, such as `https://portfolio.your-domain.com`. The template defaults to the Cloud Dancer demo. Hosting under a subdirectory is outside this template's routing setup.
+
+The build uses this origin for canonical links, social cards, JSON-LD, robots.txt and the sitemap. It also generates [/index.md](https://cloud-dancer.dcesares.dev/index.md) and [/llms.txt](https://cloud-dancer.dcesares.dev/llms.txt). Edit the modules in `content/` and rebuild to refresh them.
+
+Avery Lin, the contact details, testimonials and project metrics are sample content. Replace them before launch. Add real project links where available. The template omits missing links and hides empty sections automatically.
+
+## Design and accessibility
+
+The 2026 edition pairs Fraunces with Plus Jakarta Sans. Change the palette and cloud layers in `app/globals.css`. The header tracks the section in view. Reduced motion turns off drift and smooth scrolling. Without JavaScript the full timeline and mobile navigation remain available.
 
 ## Scripts
 ```bash
 pnpm dev
 pnpm build
 pnpm start
+pnpm typecheck
 pnpm lint
 pnpm format
 pnpm test
 ```
 First-time Playwright setup (required before `pnpm test`):
 ```bash
-pnpm exec playwright install
+pnpm exec playwright install chromium --only-shell
 ```
 
 ## Deployment
@@ -74,5 +78,5 @@ pnpm start
 - Project site: https://cloud-dancer.dcesares.dev
 - Repository: https://github.com/idcesares/Cloud-Dancer
 
-## Contact Form TODO
+## Contact options
 The contact CTA is static by default. Wire it to a form provider or server action if you want submissions.

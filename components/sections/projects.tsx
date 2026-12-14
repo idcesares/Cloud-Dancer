@@ -13,7 +13,7 @@ export function Projects() {
             title={projectsSection.title}
             subtitle={projectsSection.subtitle}
           />
-          <div className="grid gap-6 md:grid-cols-2 section-gap">
+          <div className="grid gap-6 md:grid-cols-2 section-gap md:[&>*:last-child:nth-child(odd)]:col-span-2">
             {projects.map((project) => (
               <ProjectCard key={project.title} {...project} />
             ))}

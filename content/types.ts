@@ -97,6 +97,7 @@ export interface Project {
   hrefLive?: string;
   hrefRepo?: string;
   featured: boolean;
+  preview?: string;
   highlights?: string[];
 }
 
